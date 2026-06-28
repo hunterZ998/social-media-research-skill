@@ -1,0 +1,3 @@
+display_name: Social Media Research
+short_description: Collect and UX-code small social media research samples.
+default_prompt: Collect multi-platform social media feedback for a product or topic, normalize the samples, and produce UX-coded research outputs.

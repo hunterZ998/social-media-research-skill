@@ -1,0 +1,158 @@
+{
+  "_comment": "=== SAMPLE RESEARCH CONFIGURATION === // Copy this file and replace all [PLACEHOLDERS] with your actual research parameters.",
+  "research_id": "your_research_2026",
+  "title": "[PRODUCT] User Experience Research",
+  "description": "Collect user reviews and feedback about [PRODUCT] from social media platforms",
+  "created_at": "2026-06-28",
+  "keywords": {
+    "zh": [
+      "[PRODUCT_NAME]",
+      "[PRODUCT_NAME]评测",
+      "[PRODUCT_NAME]使用体验",
+      "[PRODUCT_NAME]怎么样",
+      "[PRODUCT_NAME]教程"
+    ],
+    "en": [
+      "[PRODUCT_NAME] review",
+      "[PRODUCT_NAME] experience",
+      "[PRODUCT_NAME] tutorial",
+      "[PRODUCT_NAME] vs [COMPETITOR_NAME]",
+      "[PRODUCT_NAME] benchmark"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "enabled": true,
+      "language": ["en"],
+      "strategy": "search_then_detail",
+      "max_samples": 30,
+      "search_queries": [
+        "[PRODUCT_NAME] review",
+        "[PRODUCT_NAME] vs [COMPETITOR_NAME]",
+        "[PRODUCT_NAME] tutorial benchmark",
+        "[PRODUCT_NAME] user experience"
+      ],
+      "content_priority": ["comments", "video_description"],
+      "notes": "Priority: extract comments, video description as supplement. Preserve comment thread structure."
+    },
+    "reddit": {
+      "enabled": true,
+      "language": ["en"],
+      "strategy": "search_then_detail",
+      "max_samples": 20,
+      "search_queries": [
+        "[PRODUCT_NAME] review",
+        "[PRODUCT_NAME] experience",
+        "[PRODUCT_NAME] alternative"
+      ],
+      "subreddits": [],
+      "content_priority": ["post_body", "comments"],
+      "notes": "Include post title + self-text + comments. Record upvote counts as engagement weight."
+    },
+    "twitter": {
+      "enabled": true,
+      "language": ["en"],
+      "strategy": "link_pool",
+      "max_samples": 15,
+      "search_queries": [],
+      "content_priority": ["tweet_replies"],
+      "notes": "NOT suitable for on-site search. Use external link pool (search results, shared links) to enter individual tweets. Extract tweet + reply thread."
+    },
+    "bilibili": {
+      "enabled": true,
+      "language": ["zh"],
+      "strategy": "search_then_detail",
+      "max_samples": 25,
+      "search_queries": [
+        "[PRODUCT_NAME]评测",
+        "[PRODUCT_NAME]使用体验",
+        "[PRODUCT_NAME]对比[COMPETITOR_NAME]"
+      ],
+      "content_priority": ["comments", "video_description"],
+      "notes": "CRITICAL: Strictly filter recommendation sidebar. Only keep current video title, description, and comments. Recommendation area titles must NOT enter the sample."
+    },
+    "zhihu": {
+      "enabled": true,
+      "language": ["zh"],
+      "strategy": "search_then_detail",
+      "max_samples": 20,
+      "search_queries": [
+        "[PRODUCT_NAME]怎么样",
+        "[PRODUCT_NAME]使用体验",
+        "[PRODUCT_NAME]和[COMPETITOR_NAME]对比"
+      ],
+      "content_priority": ["answer_content", "question_title"],
+      "notes": "Answer content is primary; question title provides context. Watch for collapsed answers. Comment quality varies; retain selectively."
+    },
+    "xiaohongshu": {
+      "enabled": true,
+      "language": ["zh"],
+      "strategy": "search_then_click",
+      "max_samples": 15,
+      "search_queries": [
+        "[PRODUCT_NAME]评测",
+        "[PRODUCT_NAME]使用感受",
+        "[PRODUCT_NAME]推荐"
+      ],
+      "content_priority": ["note_content", "comments"],
+      "notes": "Special click strategy required: MUST enter via search page -> click card -> detail page. Direct /explore/ URLs will 404 without xsec_token. Max 10 card attempts per run."
+    },
+    "wechat": {
+      "enabled": true,
+      "language": ["zh"],
+      "strategy": "search_then_detail",
+      "max_samples": 10,
+      "search_queries": [
+        "[PRODUCT_NAME]评测",
+        "[PRODUCT_NAME]体验"
+      ],
+      "content_priority": ["article_body"],
+      "notes": "Enter via Sogou WeChat Search. Article body is primary; comments at bottom are optional. Some articles may require following the account to read."
+    }
+  },
+  "ux_coding_schema": {
+    "themes": [
+      "performance_quality",
+      "ease_of_use",
+      "speed_responsiveness",
+      "accuracy_precision",
+      "comparison_product_competitor",
+      "comparison_product_alternative",
+      "pricing_value",
+      "feature_richness",
+      "ui_ux_design",
+      "overall_satisfaction",
+      "use_case_specific",
+      "technical_issue",
+      "customer_support"
+    ],
+    "sentiment_scale": ["positive", "negative", "neutral", "mixed"],
+    "confidence_threshold": 0.7
+  },
+  "output_settings": {
+    "formats": ["json", "csv", "md"],
+    "deduplicate_by_url": true,
+    "min_content_length": 20,
+    "max_content_length": 2000
+  },
+  "supplemental_scrapers": {
+    "enabled": true,
+    "scrapers": ["google_search", "tech_media", "product_hunt"],
+    "google_search": {
+      "queries": [
+        "[PRODUCT_NAME] review [YEAR]",
+        "[PRODUCT_NAME] vs [COMPETITOR_NAME] comparison",
+        "[PRODUCT_NAME] user experience test"
+      ],
+      "max_pages": 3
+    },
+    "tech_media": {
+      "sites": ["techcrunch", "theverge", "arstechnica", "36kr", "pingwest"],
+      "max_articles_per_site": 10
+    },
+    "product_hunt": {
+      "product_slug": "[PRODUCT_SLUG]",
+      "max_reviews": 30
+    }
+  }
+}
