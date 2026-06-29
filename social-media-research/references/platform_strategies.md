@@ -30,6 +30,23 @@ readiness = ready | manual_assist | metadata_only | blocked
 5. 保留 URL 和短证据片段
 6. 标准化后保存
 
+### 浏览器执行后端选择
+
+默认使用现有本地浏览器/WebBridge 路径。仅在配置显式允许时，平台模块才可以选择 BrowserAct 作为执行后端。
+
+选择规则：
+
+- 普通 JS 渲染页面：先用 `webbridge`。
+- 需要编号元素交互、复杂点击、session 隔离或人工接管：可选 `browser_act`。
+- 需要登录、验证码、2FA、付费墙或账号状态变更：记录 blocker 或进入 `manual_assist`，不要自动绕过。
+
+使用 BrowserAct 时，遵循 `references/browser_execution_backends.md`：
+
+- 先读取 `browser-act get-skills core --skill-version <configured_version>`。
+- 执行 `Open -> State -> Interact -> State -> Close`。
+- 每次页面变化后重新读取 state，旧 index 不复用。
+- 将 `collection_backend`、`browser_session_id`、`challenge_status` 和 `backend_blocker` 写入 metadata。
+
 ### 各平台注意事项
 
 #### YouTube
@@ -91,6 +108,7 @@ readiness = ready | manual_assist | metadata_only | blocked
    - 使用浏览器自动化或 CDP 的点击功能
    - 模拟真实用户点击行为
    - 等待页面跳转
+   - 如配置允许 BrowserAct，可用 `state` 的卡片索引替代坐标点击
 
 4. **验证详情页 URL**
    - 确认 URL 包含 `xsec_token=...` 和 `xsec_source=pc_search`

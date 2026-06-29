@@ -4,6 +4,15 @@
   "title": "[PRODUCT] User Experience Research",
   "description": "Collect user reviews and feedback about [PRODUCT] from social media platforms",
   "created_at": "2026-06-28",
+  "browser_backend": {
+    "provider": "auto",
+    "allow_browser_act": false,
+    "require_user_confirmation": true,
+    "browser_act_skill_version": "2.0.2",
+    "session_prefix": "social-research",
+    "close_sessions_after_run": true,
+    "fallback_order": ["webbridge", "manual_assist"]
+  },
   "keywords": {
     "zh": [
       "[PRODUCT_NAME]",
@@ -53,6 +62,8 @@
       "enabled": true,
       "language": ["en"],
       "strategy": "link_pool",
+      "browser_backend": "manual_assist",
+      "manual_takeover_on_challenge": true,
       "max_samples": 15,
       "search_queries": [],
       "content_priority": ["tweet_replies"],
@@ -88,6 +99,9 @@
       "enabled": true,
       "language": ["zh"],
       "strategy": "search_then_click",
+      "browser_backend": "auto",
+      "requires_indexed_state": true,
+      "manual_takeover_on_challenge": true,
       "max_samples": 15,
       "search_queries": [
         "[PRODUCT_NAME]评测",
@@ -101,6 +115,8 @@
       "enabled": true,
       "language": ["zh"],
       "strategy": "search_then_detail",
+      "browser_backend": "auto",
+      "manual_takeover_on_challenge": true,
       "max_samples": 10,
       "search_queries": [
         "[PRODUCT_NAME]评测",
