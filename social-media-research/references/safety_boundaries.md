@@ -37,6 +37,14 @@
 | 付费墙 | blocker: `paywall` | 跳过该样本 |
 | 反爬检测 | blocker: `anti_bot_detected` | 增加延迟后重试一次，仍失败则跳过 |
 
+### 3a. 浏览器后端与人工接管
+
+- BrowserAct、WebBridge、CDP 或其他浏览器后端只能作为执行层，不能扩大采集权限。
+- 未经用户显式配置和确认，不调用 BrowserAct、代理、验证码处理、远程接管或本地 Chrome profile 导入。
+- 遇到登录、验证码、2FA、付费墙、账号状态变更、文件上传、表单提交时，记录 blocker 或请求人工接管。
+- 不承诺自动绕过 Cloudflare、DataDome、reCAPTCHA、Turnstile 或其他访问控制。
+- 后端失败时必须记录 `collection_backend`、`backend_blocker`、`challenge_status` 和 `manual_assist_required`。
+
 ### 4. 小红书特殊限制
 
 - **禁止直接批量打开 `/explore/...` URL**
@@ -93,6 +101,7 @@
 - WebBridge 连接失败：立即报告，不自动重连
 - 验证码：不尝试自动解决
 - 小红书 404：不重试，直接换下一张卡片
+- BrowserAct 未安装/未认证/版本不兼容：记录 blocker，不自动安装或登录，除非用户明确要求
 
 ---
 

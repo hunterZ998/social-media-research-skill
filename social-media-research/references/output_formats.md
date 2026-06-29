@@ -50,6 +50,12 @@ runs/
   "metadata": {
     "search_query": "匹配的关键词",
     "collection_batch": "A | B | C",
+    "collection_backend": "webbridge | browser_act | manual_assist | unknown",
+    "browser_session_id": "social-research-youtube-001",
+    "challenge_status": "none | solved_by_user | blocked | skipped",
+    "manual_assist_required": false,
+    "backend_blocker": null,
+    "backend_notes": null,
     "needs_manual_review": false,
     "review_reason": null,
     "blocker": null
@@ -135,3 +141,33 @@ weibo,blocked,false,false,false,true,true,登录态不稳定
 - `unreachable`: URL 无法访问
 - `duplicate`: 与已有样本重复
 - `quality_too_low`: 内容质量过低（无实质信息）
+
+---
+
+## 浏览器执行后端审计字段
+
+当采集器使用浏览器自动化或人工接管时，在 `metadata` 中记录执行层信息：
+
+| Field | Values | Description |
+|-------|--------|-------------|
+| `collection_backend` | `webbridge`, `browser_act`, `manual_assist`, `unknown` | 实际执行页面操作的后端 |
+| `browser_session_id` | string/null | 后端 session 名称，便于复查日志 |
+| `challenge_status` | `none`, `solved_by_user`, `blocked`, `skipped` | 验证/登录/人机挑战状态 |
+| `manual_assist_required` | boolean | 是否需要人工接管或人工复核 |
+| `backend_blocker` | string/null | 浏览器后端层面的失败原因 |
+| `backend_notes` | string/null | 后端观察到的可复核说明 |
+
+示例：
+
+```json
+{
+  "metadata": {
+    "collection_backend": "browser_act",
+    "browser_session_id": "social-research-xiaohongshu-001",
+    "challenge_status": "blocked",
+    "manual_assist_required": true,
+    "backend_blocker": "captcha_required",
+    "backend_notes": "Search page loaded, detail card required manual verification before extraction"
+  }
+}
+```

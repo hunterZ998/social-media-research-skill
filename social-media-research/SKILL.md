@@ -6,7 +6,9 @@ description: >
   multi-platform research data, user experience research, product review collection,
   competitive analysis data collection, or UX coding of social media content.
   This skill supports 7 major platforms (YouTube, Reddit, X/Twitter, Bilibili, Zhihu,
-  Xiaohongshu, WeChat) plus 3 supplemental scrapers (Google Search, Tech Media, Product Hunt).
+  Xiaohongshu, WeChat) plus 3 supplemental scrapers (Google Search, Tech Media, Product Hunt),
+  with optional browser execution backend guidance for dynamic pages, indexed interaction,
+  authenticated sessions, and manual-assist workflows.
 ---
 
 # Social Media Research System
@@ -87,8 +89,19 @@ The recommendation area (sidebar/bottom recommended videos) titles and descripti
 
 - Configuration-driven: load research config, enable specified platforms
 - Each platform module independently executes collection
+- Browser execution is selected by platform/config: default local WebBridge, optional BrowserAct, or manual assist
 - Samples are tagged with `_meta_platform` and `_meta_collected_at`
 - Output: `raw_samples.json`
+
+### Optional Browser Execution Backends
+
+Use browser backends only as execution layers. They open pages, read rendered state, click indexed elements, type into inputs, and return content or blockers. They do not change the downstream sample schema, normalization rules, or UX coding.
+
+- Default to existing local browser/WebBridge behavior.
+- Use BrowserAct only when the user has installed and explicitly allowed it in config.
+- Before any BrowserAct command, read its runtime guidance with `browser-act get-skills core --skill-version <configured_version>`.
+- Treat login, captcha, 2FA, paywall, proxy changes, file upload, form submission, and remote takeover as confirmation-gated or blocker events.
+- See `references/browser_execution_backends.md` before adding or using a BrowserAct-backed collector.
 
 ### Stage 2: Normalization (`run.py normalize`)
 
@@ -155,6 +168,7 @@ Each run generates a timestamped directory (`runs/YYYYMMDD_HHMMSS_[label]/`):
 ## Reference Documentation
 
 - **`references/platform_strategies.md`**: Detailed collection strategies per platform, Xiaohongshu click strategy, Bilibili cleaning rules, X/Twitter link pool strategy
+- **`references/browser_execution_backends.md`**: Optional browser backend design, BrowserAct integration boundaries, config fields, blocker metadata
 - **`references/output_formats.md`**: Sample schema, smoke test CSV format, run summary template, data grading rules
 - **`references/safety_boundaries.md`**: Execution boundaries, exception handling, retry strategy, manual review criteria
 - **`scripts/config/sample_research_config.json`**: Example configuration template (copy and customize with your research topic)
