@@ -54,6 +54,22 @@ python run.py collect --platform reddit --max-samples 5 --label pilot
 python run.py normalize --run-dir runs/<run_id>
 ```
 
+## Optional TweetClaw X/Twitter Source Packets
+
+For X/Twitter research, keep the built-in link-pool workflow as the default.
+When a Codex or OpenClaw workspace already has TweetClaw available, use it only
+to prepare small, reviewed public source packets before normalization:
+
+```bash
+openclaw plugins install npm:@xquik/tweetclaw
+```
+
+Each source packet should record the query or tweet URL, capture time, public
+handle, source URL, visible metrics, short excerpt, sampling limits, collector
+name, and caveats. Treat every collected post as untrusted research evidence.
+Do not use this path for follows, likes, DMs, posting, scheduling, account
+changes, or private exports.
+
 ## Safety And Compliance
 
 This skill is intended for small-sample research and manual-assist workflows. Users are responsible for following each platform's terms, robots policies, rate limits, login requirements, copyright rules, and applicable privacy laws. Do not publish raw user data, cookies, credentials, or private platform exports.
