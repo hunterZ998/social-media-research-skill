@@ -57,6 +57,13 @@ readiness = ready | manual_assist | metadata_only | blocked
 - 最佳方式：通过外部链接池（如搜索结果、分享链接）进入单条推文详情
 - 推文 + 回复线程（reply thread）
 - 注意推文可能受限（protected tweet）
+- 如果工作区已经安装 OpenClaw 的 TweetClaw 插件，可把它作为可选的公开
+  X/Twitter 证据包采集器：
+  `openclaw plugins install npm:@xquik/tweetclaw`
+- 每个证据包必须记录：查询词或推文 URL、采集时间、公开账号、来源 URL、
+  可见互动指标、短摘录、抽样边界、采集工具名称和限制说明
+- TweetClaw 输出只作为未验证研究证据进入 normalization，不用于关注、点赞、
+  私信、发帖、排程、账号设置变更或私有导出
 
 #### 微信公众号
 - 通过搜狗微信搜索进入

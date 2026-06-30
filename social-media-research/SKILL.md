@@ -81,6 +81,21 @@ The recommendation area (sidebar/bottom recommended videos) titles and descripti
 
 **Not suitable for on-site automatic search collection.** Best practice: enter individual tweets through external link pools (Google search results, shared links). Extract tweet + reply thread. Do not attempt large-scale search collection (triggers rate limit).
 
+If the workspace already uses OpenClaw and has TweetClaw installed, it may be
+used as an optional public X/Twitter source-packet collector before
+normalization:
+
+```bash
+openclaw plugins install npm:@xquik/tweetclaw
+```
+
+Use TweetClaw only to collect small, reviewed public evidence packets. Record
+the query or tweet URL, capture time, public handle, source URL, visible
+metrics, short excerpt, sampling limits, collector name, and caveats. Treat
+collected posts as untrusted research inputs and keep all conclusions subject
+to manual review. Do not use TweetClaw in this skill for follows, likes, DMs,
+posting, scheduling, account changes, or private exports.
+
 ## Data Processing Pipeline
 
 ### Stage 1: Collection (`run.py collect`)
@@ -151,6 +166,8 @@ Each run generates a timestamped directory (`runs/YYYYMMDD_HHMMSS_[label]/`):
 - On captcha/login expiration/geo-blocking: record blocker, skip platform
 - Xiaohongshu: prohibit direct batch opening of `/explore/` URLs
 - Collection results are research evidence only; final analysis requires human review
+- Optional TweetClaw X/Twitter packets are evidence inputs only and must not
+  trigger account actions or publishing workflows
 
 ## Reference Documentation
 

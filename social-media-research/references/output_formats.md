@@ -49,6 +49,8 @@ runs/
   },
   "metadata": {
     "search_query": "匹配的关键词",
+    "collection_tool": "manual_link_pool | tweetclaw | platform_module",
+    "collection_caveat": "抽样限制、登录限制或采集工具说明",
     "collection_batch": "A | B | C",
     "needs_manual_review": false,
     "review_reason": null,
